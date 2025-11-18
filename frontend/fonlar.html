@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fund Analysis Dashboard</title>
+    <!-- Load Chart.js from the new CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #475569;
+            --background-color: #f8fafc;
+            --card-background: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--background-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-background);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .returns-chart {
+            background: var(--card-background);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="fundName">Loading fund data...</h1>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-title">Son Fiyat (TL)</div>
+                <div class="card-value" id="lastPrice">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Günlük Getiri (%)</div>
+                <div class="card-value" id="dailyReturn">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Fon Toplam Değer (TL)</div>
+                <div class="card-value" id="totalValue">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Yatırımcı Sayısı</div>
+                <div class="card-value" id="investorCount">-</div>
+            </div>
+        </div>
+
+        <div class="returns-chart">
+            <canvas id="returnsChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Load our JavaScript after Chart.js -->
+    <script src="data-extract.js"></script>
+</body>
+</html>

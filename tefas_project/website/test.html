@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEFAS Fund Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #475569;
+            --background-color: #f8fafc;
+            --card-background: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--background-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-background);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .returns-chart {
+            background: var(--card-background);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .fund-selector {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .fund-selector input {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+        }
+
+        .fund-selector button {
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .fund-selector button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="fundName">Fund Dashboard</h1>
+        </div>
+
+        <div class="fund-selector">
+            <input type="text" id="fundCode" placeholder="Enter fund code (e.g., PPN)" value="PPN">
+            <button onclick="fetchFundData()">Get Fund Data</button>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-title">Son Fiyat (TL)</div>
+                <div class="card-value" id="lastPrice">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Market Cap (TL)</div>
+                <div class="card-value" id="marketCap">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Number of Investors</div>
+                <div class="card-value" id="investors">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Son 1 Ay Getirisi</div>
+                <div class="card-value" id="monthlyReturn">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Son 3 Ay Getirisi</div>
+                <div class="card-value" id="quarterlyReturn">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Son 6 Ay Getirisi</div>
+                <div class="card-value" id="halfYearlyReturn">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Son 1 Yıl Getirisi</div>
+                <div class="card-value" id="yearlyReturn">-</div>
+            </div>
+        </div>
+
+        <div class="returns-chart">
+            <canvas id="fundChart"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
